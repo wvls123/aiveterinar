@@ -1,0 +1,447 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: #0b0d17;
+  color: #e8ecff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #11183a, #06070f 60%);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+}
+
+.screen {
+  width: 100%;
+  display: none;
+  padding: 32px;
+}
+
+.screen[aria-hidden="false"] {
+  display: flex;
+}
+
+.screen-start {
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero {
+  text-align: center;
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(88, 101, 242, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #b9c2ff;
+}
+
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 16px;
+  width: min(720px, 100%);
+}
+
+.pet-button {
+  background: linear-gradient(145deg, rgba(40, 52, 96, 0.85), rgba(14, 18, 38, 0.9));
+  border: 1px solid rgba(170, 188, 255, 0.35);
+  color: #e8ecff;
+  padding: 22px 18px;
+  font-size: 1rem;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pet-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(99, 112, 255, 0.5);
+}
+
+.pet-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.pet-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.pet-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.7), transparent 55%);
+  mix-blend-mode: screen;
+}
+
+.pet-label {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.pet-icon-dog {
+  background: radial-gradient(circle at 30% 30%, #ffe0c7, #b27a55 70%);
+}
+
+.pet-icon-cat {
+  background: radial-gradient(circle at 30% 30%, #f5f1ff, #8f7ccf 70%);
+}
+
+.pet-icon-rodent {
+  background: radial-gradient(circle at 30% 30%, #fff3d6, #caa56a 70%);
+}
+
+.pet-icon-bird {
+  background: radial-gradient(circle at 30% 30%, #d9f4ff, #59a6d9 70%);
+}
+
+.pet-icon-reptile {
+  background: radial-gradient(circle at 30% 30%, #d7ffe1, #3d9a63 70%);
+}
+
+.pet-icon-other {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #7e8fb0 70%);
+}
+
+.screen-chat {
+  gap: 24px;
+}
+
+.sidebar {
+  width: 280px;
+  background: rgba(13, 18, 40, 0.8);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: #e8ecff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.pet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pet-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pet-card.active {
+  box-shadow: 0 0 16px rgba(72, 176, 255, 0.45);
+}
+
+.pet-card h3 {
+  font-size: 1rem;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.patient-card {
+  font-size: 0.8rem;
+  color: #c8d0ff;
+  line-height: 1.4;
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-banner {
+  padding: 16px 20px;
+  border-radius: 16px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.status-banner.red {
+  background: #ff2d2d;
+  color: #fff;
+  animation: pulse 1.2s infinite;
+}
+
+.status-banner.yellow {
+  background: #ffd166;
+  color: #1a1400;
+}
+
+.status-banner.green {
+  background: #2ed573;
+  color: #04240f;
+}
+
+.status-banner.blue {
+  background: #3fa9f5;
+  color: #061d3b;
+}
+
+.status-banner.black {
+  background: #0b0b0d;
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 20px 12px rgba(255, 45, 45, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 45, 45, 0);
+  }
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: rgba(102, 210, 255, 0.2);
+  border: 1px solid rgba(102, 210, 255, 0.4);
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.suggestion-button {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(99, 112, 255, 0.18);
+  border: 1px solid rgba(99, 112, 255, 0.4);
+  color: #e8ecff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.suggestion-button:hover {
+  transform: translateY(-2px);
+}
+
+.suggestion-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  position: relative;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #7ea1ff 70%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.suggestion-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.7), transparent 60%);
+}
+
+.suggestion-icon-vomit {
+  background: radial-gradient(circle at 30% 30%, #d9ffe3, #46b673 70%);
+}
+
+.suggestion-icon-diarrhea {
+  background: radial-gradient(circle at 30% 30%, #ffe5c7, #d88b47 70%);
+}
+
+.suggestion-icon-blood {
+  background: radial-gradient(circle at 30% 30%, #ffd1d1, #d64f5a 70%);
+}
+
+.suggestion-icon-noeat {
+  background: radial-gradient(circle at 30% 30%, #fff6d3, #d4a92d 70%);
+}
+
+.suggestion-icon-sad {
+  background: radial-gradient(circle at 30% 30%, #e0e7ff, #6b7bd8 70%);
+}
+
+.suggestion-icon-pills {
+  background: radial-gradient(circle at 30% 30%, #e6f0ff, #6ba7ff 70%);
+}
+
+.suggestion-icon-urgent {
+  background: radial-gradient(circle at 30% 30%, #ffd2d2, #ff5151 70%);
+}
+
+.suggestion-icon-aware {
+  background: radial-gradient(circle at 30% 30%, #d8f1ff, #3f9ad6 70%);
+}
+
+.suggestion-icon-breath {
+  background: radial-gradient(circle at 30% 30%, #d9fff7, #2bb39b 70%);
+}
+
+.suggestion-icon-seizure {
+  background: radial-gradient(circle at 30% 30%, #f5dcff, #a159d6 70%);
+}
+
+.suggestion-icon-worse {
+  background: radial-gradient(circle at 30% 30%, #ffe4e4, #db6a6a 70%);
+}
+
+.suggestion-icon-appetite {
+  background: radial-gradient(circle at 30% 30%, #fff1d8, #e0a952 70%);
+}
+
+.suggestion-icon-water {
+  background: radial-gradient(circle at 30% 30%, #d9f4ff, #4fb0e8 70%);
+}
+
+.suggestion-icon-mood {
+  background: radial-gradient(circle at 30% 30%, #e1eaff, #667ad8 70%);
+}
+
+.suggestion-icon-food {
+  background: radial-gradient(circle at 30% 30%, #ffe9d6, #d38d52 70%);
+}
+
+.suggestion-icon-vaccine {
+  background: radial-gradient(circle at 30% 30%, #e1fff1, #55c58c 70%);
+}
+
+.suggestion-icon-generic {
+  background: radial-gradient(circle at 30% 30%, #f0f4ff, #7e93c8 70%);
+}
+
+.chat-input {
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #e8ecff;
+}
+
+.chat-input button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #04101f;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .screen-chat {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}

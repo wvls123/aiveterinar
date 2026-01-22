@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АИ-Ветеринар</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <main class="screen screen-start" id="screenStart" aria-hidden="false">
+      <header class="hero">
+        <h1>🐾 АИ-Ветеринар</h1>
+        <p>Помогу понять, что происходит с питомцем</p>
+      </header>
+      <section class="pet-grid" aria-label="Выбор питомца">
+        <button class="pet-button" data-pet="Собака">
+          <span class="pet-icon pet-icon-dog" aria-hidden="true"></span>
+          <span class="pet-label">Собака</span>
+        </button>
+        <button class="pet-button" data-pet="Кошка">
+          <span class="pet-icon pet-icon-cat" aria-hidden="true"></span>
+          <span class="pet-label">Кошка</span>
+        </button>
+        <button class="pet-button" data-pet="Грызун (Кролик/Хомяк)">
+          <span class="pet-icon pet-icon-rodent" aria-hidden="true"></span>
+          <span class="pet-label">Грызун (Кролик/Хомяк)</span>
+        </button>
+        <button class="pet-button" data-pet="Птица">
+          <span class="pet-icon pet-icon-bird" aria-hidden="true"></span>
+          <span class="pet-label">Птица</span>
+        </button>
+        <button class="pet-button" data-pet="Рептилия">
+          <span class="pet-icon pet-icon-reptile" aria-hidden="true"></span>
+          <span class="pet-label">Рептилия</span>
+        </button>
+        <button class="pet-button" data-pet="Другое">
+          <span class="pet-icon pet-icon-other" aria-hidden="true"></span>
+          <span class="pet-label">Другое</span>
+        </button>
+      </section>
+    </main>
+
+    <main class="screen screen-chat" id="screenChat" aria-hidden="true">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>АИ-Ветеринар</h2>
+          <button class="ghost-button" id="addPet">➕ Добавить питомца</button>
+        </div>
+        <div class="pet-list" id="petList"></div>
+      </aside>
+
+      <section class="chat-area">
+        <div class="status-banner" id="statusBanner">
+          <span id="statusText">Режим консультации</span>
+        </div>
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <form class="chat-input" id="chatForm">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Опишите, что происходит..."
+            autocomplete="off"
+          />
+          <button type="submit">Отправить</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
